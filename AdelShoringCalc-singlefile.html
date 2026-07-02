@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adel-Shoring Calc — Cuplock Falsework Designer</title>
+
+<meta name="theme-color" content="#1F4E78">
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+:root{--navy:#1F4E78;--blue:#2E75B6;--light:#DDEBF7;--amber:#FFF2CC;--green:#C6EFCE;--greenT:#006100;--red:#FFC7CE;--redT:#9C0006;--grey:#6b7280}
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#f3f6fa;color:#111;font-size:14px}
+header{background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header img.logo{height:34px;background:#fff;border-radius:4px;padding:2px}
+header h1{font-size:17px;margin:0;flex:1;min-width:180px}h1 small{font-weight:400;opacity:.8;font-size:12px;display:block}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:7px 11px;cursor:pointer;font-size:12.5px;font-weight:600}
+.btn:hover{filter:brightness(1.1)}.btn.warn{background:#b45309}.btn.ghost{background:rgba(255,255,255,.15)}
+nav{display:flex;background:#fff;border-bottom:2px solid var(--navy);overflow-x:auto}
+nav button{border:0;background:none;padding:11px 15px;cursor:pointer;font-weight:600;color:var(--grey);white-space:nowrap;font-size:13px}
+nav button.active{color:var(--navy);border-bottom:3px solid var(--blue)}
+main{padding:14px;max-width:1250px;margin:0 auto}
+.card{background:#fff;border-radius:10px;padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card h2{margin:0 0 10px;color:var(--navy);font-size:15px;border-bottom:2px solid var(--light);padding-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.f label{display:block;font-size:11.5px;color:var(--grey);font-weight:600;margin-bottom:3px}
+.f input,.f select,.f textarea{width:100%;padding:7px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;background:#fff}
+.f input:focus{outline:2px solid var(--blue)}
+.f .u{font-size:10.5px;color:var(--grey)}
+.f input.err{border-color:#dc2626;background:#fef2f2}
+.f input.ovr{background:var(--amber);border-color:#d97706}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{background:var(--navy);color:#fff;padding:7px 8px;text-align:left;position:sticky;top:0}
+td{border:1px solid #e2e8f0;padding:6px 8px;vertical-align:middle}
+tr:nth-child(even) td{background:#f8fafc}
+.pass{background:var(--green)!important;color:var(--greenT);font-weight:700;text-align:center}
+.fail{background:var(--red)!important;color:var(--redT);font-weight:700;text-align:center}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.ratioC{text-align:center;font-weight:600}
+.msg{padding:9px 12px;border-radius:8px;margin-bottom:8px;font-size:13px}
+.msg.error{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+.msg.warn{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.msg.ok{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:700}
+.ovTag{background:var(--amber);color:#92400e;border:1px solid #d97706}
+.summary-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.sc{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:10px;padding:12px}
+.sc .v{font-size:20px;font-weight:800}.sc .l{font-size:11px;opacity:.85}
+.ovRow input{width:90px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:5px;font-size:12px}
+.rst{background:none;border:1px solid #cbd5e1;border-radius:5px;cursor:pointer;font-size:11px;padding:3px 7px;color:var(--grey)}
+.rst:hover{background:#fee2e2;color:#991b1b}
+.small{font-size:11.5px;color:var(--grey)}
+#noteArea{background:#fff}
+/* ---------- print: only the calculation note ---------- */
+@media print{
+ body{background:#fff}header,nav,#appUI,.noprint{display:none!important}
+ #noteArea{display:block!important;padding:0}
+ main{padding:0;max-width:none}
+ .np{page-break-inside:avoid}
+ @page{size:A4;margin:16mm 14mm}
+}
+.note{font-family:Arial;color:#111;font-size:12.5px;line-height:1.45}
+.note .band{background:var(--navy);color:#fff;font-weight:800;font-size:19px;padding:8px 12px}
+.note .band2{background:var(--blue);color:#fff;font-weight:700;font-size:13.5px;padding:5px 12px;margin-bottom:10px}
+.note h3{color:var(--navy);font-size:14.5px;margin:16px 0 6px;border-bottom:1px solid var(--light)}
+.note table{font-size:11.5px;margin:6px 0}
+.note th{background:var(--navy);color:#fff;padding:5px 7px}
+.note td{padding:4px 7px}
+.note .kv td:first-child{background:var(--light);font-weight:700;width:180px}
+.note .sig td{height:44px;vertical-align:bottom}
+.note .concl{background:var(--green);color:var(--greenT);font-weight:800;padding:8px 12px;border-radius:6px;margin-top:10px}
+.note .conclF{background:var(--red);color:var(--redT)}
+.note .logoP{max-height:60px;float:right}
+</style>
+</head>
+<body>
+<header class="noprint">
+  <img class="logo" id="hdrLogo" src="data:image/png;base64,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" alt="">
+  <h1>Adel-Shoring Calc<small>Cuplock Falsework AutoGrid Designer — Single Source: Excel workbook</small></h1>
+  <button class="btn ghost" onclick="saveProjectDlg()">💾 Save</button>
+  <button class="btn ghost" onclick="toggleProjects()">📂 Projects</button>
+  <button class="btn warn" onclick="resetAllOverrides()">Reset All Overrides</button>
+  <button class="btn" onclick="printNote()">🖨 Print</button>
+  <button class="btn" onclick="exportXlsx()">⬇ Excel</button>
+  <button class="btn" onclick="exportDocx()">⬇ Word</button>
+  <button class="btn" onclick="exportPdf()">⬇ PDF</button>
+</header>
+<nav class="noprint" id="tabs"></nav>
+<main>
+  <div id="projectsPanel" class="card noprint" style="display:none"></div>
+  <div id="appUI"></div>
+  <div id="noteArea" style="display:none"></div>
+</main>
+<script>
+/*==== engine.js ====*/
+/* ============ Adel-Shoring Calc — Calculation Engine ============
+   Ported 1:1 from Cuplock_AutoGrid_Designer-2.xlsx (Single Source of Truth)
+   Every node key mirrors the workbook name. NO simplifications.        */
+const LEDGERS=[2.4,2.0,1.8,1.6,1.3,1.25,1.2,1.0,0.9,0.6];
+const S_SET=[0.3,0.25,0.2,0.15,0.1];      // joist spacing catalogue
+const P_SET=[0.2,0.15,0.1];               // purlin spacing catalogue
+function roundDown(x,set,fallback){for(const v of set){if(x>=v)return v}return fallback===undefined?0:fallback}
+
+const INPUT_DEFS=[ // [key,label,unit,default,min,max,group]  group: P=primary C=constant
+ ['t','Slab thickness','m',0.30,0.15,2.0,'P'],
+ ['beam_d','Beam depth','m',1.0,0.2,3.0,'P'],
+ ['beam_w','Beam soffit width','m',0.5,0.2,2.0,'P'],
+ ['H','Total support height','m',6.0,2.0,10.0,'P'],
+ ['lift','Lift height (braced)','m',1.5,0.5,1.5,'P'],
+ ['Vw','Basic wind speed','m/s',45,20,60,'P'],
+ ['soil','Soil allowable bearing','kN/m2',150,50,500,'P'],
+ ['tubef','Tube condition (1.0 sound / 0.8 used)','-',1.0,0.8,1.0,'P'],
+ ['target','Target utilisation for proposal','-',0.95,0.5,1.0,'P'],
+ ['gx','Ledger X — joist span / alu spacing','m',1.2,0.6,2.4,'P'],
+ ['by','Beam ledger Y (alu span)','m',1.2,0.6,2.4,'P'],
+ ['gc','Concrete density','kN/m3',25,20,30,'C'],
+ ['fw','Formwork self-weight','kN/m2',0.5,0.1,2,'C'],
+ ['LL','Live load (ACI 347 min)','kN/m2',2.4,1.5,10,'C'],
+ ['imp','Impact / factored multiplier','-',1.1,1.0,1.5,'C'],
+ ['Zp','Plywood Z eff','mm3',23120,1000,1e6,'C'],
+ ['Ip','Plywood I eff','mm4',245800,1e4,1e7,'C'],
+ ['IbQ','Plywood Ib/Q','mm2',14830,1e3,1e6,'C'],
+ ['Fbp','Plywood Fb','N/mm2',16.6,5,40,'C'],
+ ['Fsp','Plywood Fs','N/mm2',0.62,0.2,3,'C'],
+ ['Ep','Plywood E','N/mm2',11376,5e3,2e4,'C'],
+ ['wb_','Whitewood b (size 1)','mm',75,50,150,'C'],
+ ['wd_','Whitewood d (size 1)','mm',75,50,150,'C'],
+ ['Fbw0','Whitewood Fb base','N/mm2',7.0,3,15,'C'],
+ ['K8','Load-sharing K8','-',1.1,1.0,1.2,'C'],
+ ['Fvw0','Whitewood Fv base','N/mm2',0.60,0.3,2,'C'],
+ ['Ew','Whitewood E','N/mm2',8800,5e3,15e3,'C'],
+ ['Ma','Aluminium M allow','kN.m',7.7,2,30,'C'],
+ ['Va','Aluminium V allow','kN',40,10,150,'C'],
+ ['Ia','Aluminium I','mm4',3806638,1e5,5e7,'C'],
+ ['Ea','Aluminium E','N/mm2',70000,6e4,8e4,'C'],
+ ['SWL0','Cuplock SWL (sound tube)','kN',42.94,10,100,'C'],
+ ['Ast','Standard area','mm2',453,300,1000,'C'],
+ ['rst','Radius of gyration','mm',16,10,30,'C'],
+ ['Fy','Tube yield','N/mm2',240,200,400,'C'],
+ ['Esteel','Steel E','N/mm2',200000,190000,210000,'C'],
+ ['selfwt','Standard self-weight','kN',0.5,0.1,2,'C'],
+ ['Stube','Tube section modulus','mm3',4800,2000,10000,'C'],
+ ['coupler','Coupler SWL','kN',6.3,3,15,'C'],
+ ['defl_n','Deflection limit L/n','-',360,180,500,'C'],
+ ['Kz','Wind Kz','-',0.85,0.5,1.2,'C'],
+ ['Kzt','Wind Kzt','-',1.0,1.0,1.5,'C'],
+ ['Kd','Wind Kd','-',0.85,0.5,1.0,'C'],
+ ['Gf','Gust factor','-',0.85,0.8,1.0,'C'],
+ ['Cf','Force coefficient','-',1.3,1.0,2.0,'C'],
+ ['phi','Solidity ratio','-',0.15,0.05,1.0,'C'],
+ ['bp','Base plate side','mm',150,100,300,'C'],
+ ['rc','RC slab allowable bearing','kN/m2',8750,2000,20000,'C'],
+ ['jdia','Jack solid spindle dia','mm',36,30,50,'C'],
+ ['jExt','Jack design extension','mm',300,50,600,'C'],
+ ['jExtMax','Jack max extension','mm',600,300,900,'C'],
+ ['jK','Jack K factor','-',2.0,1.0,2.5,'C'],
+ ['jSWL','Jack SWL @ ext<=300','kN',42.94,10,100,'C'],
+ ['jFoS','Jack buckling FoS','-',2.0,1.5,3.0,'C'],
+ ['timPerp','Timber compression perp','N/mm2',2.1,1.0,5.0,'C'],
+];
+
+/* compute(inputs, overrides) -> {nodes, checks, warnings, meta}
+   Every computed node passes through N() so a user override replaces it
+   and propagates to all dependents (identical to editing the Excel cell). */
+function compute(inp,ov){
+  ov=ov||{};
+  const nodes=[],checks=[],warnings=[];
+  const V={};
+  function N(key,label,unit,formula,fn){
+    const overridden=Object.prototype.hasOwnProperty.call(ov,key)&&ov[key]!==''&&ov[key]!==null&&!isNaN(ov[key]);
+    const val=overridden?Number(ov[key]):fn();
+    V[key]=val;
+    nodes.push({key,label,unit,formula,value:val,overridden});
+    return val;
+  }
+  function CH(sheet,desc,formula,value,unit,allow,remark,mode){ // mode 'le' (default) ratio<=1 ; 'fos' value>=allow
+    const ratio=mode==='fos'?(allow/value>0?value/allow:NaN):value/allow;
+    const pass=mode==='fos'?value>=allow:ratio<=1.0;
+    checks.push({sheet,desc,formula,value,unit,allow,ratio:mode==='fos'?value/allow:ratio,status:pass?'PASS':'FAIL',remark:remark||'',mode});
+    return pass;
+  }
+  const I=k=>Number(inp[k]);
+
+  /* ---- DERIVED (Inputs sheet) ---- */
+  const Zw=N('Zw','Whitewood Z = b·d²/6','mm3','b·d²/6',()=>I('wb_')*I('wd_')**2/6);
+  const Iw=N('Iw','Whitewood I = b·d³/12','mm4','b·d³/12',()=>I('wb_')*I('wd_')**3/12);
+  const Fbw=N('Fbw','Whitewood Fb ×K8','N/mm2','Fb0·K8',()=>I('Fbw0')*I('K8'));
+  const Fvw=N('Fvw','Whitewood Fv ×K8','N/mm2','Fv0·K8',()=>I('Fvw0')*I('K8'));
+  const Z100=N('Z100','Whitewood 100×100 Z','mm3','100·100²/6',()=>100*100**2/6);
+  const I100=N('I100','Whitewood 100×100 I','mm4','100·100³/12',()=>100*100**3/12);
+  const SWL=N('SWL','Cuplock SWL effective','kN','SWL0·tube factor',()=>I('SWL0')*I('tubef'));
+  const ws_sl=N('ws_sl','Slab service ws','kN/m2','t·γc+LL+fw',()=>I('t')*I('gc')+I('LL')+I('fw'));
+  const wu_sl=N('wu_sl','Slab factored wu','kN/m2','ws·imp',()=>V.ws_sl*I('imp'));
+  const ws_bm=N('ws_bm','Beam service ws','kN/m2','d·γc+LL+fw',()=>I('beam_d')*I('gc')+I('LL')+I('fw'));
+  const wu_bm=N('wu_bm','Beam factored wu','kN/m2','ws·imp',()=>V.ws_bm*I('imp'));
+  const gx=I('gx'),by=I('by'),T=I('target'),n=I('defl_n');
+
+  /* ---- PROPOSAL: secondary member cascade ---- */
+  N('sPly','s max — plywood','m','min(shear,bend,defl)',()=>Math.min(
+    I('Fsp')*I('IbQ')/(600*V.wu_sl),
+    Math.sqrt(I('Fbp')*I('Zp')*10/(1e6*V.wu_sl)),
+    Math.cbrt(145*I('Ep')*I('Ip')/(360*V.ws_sl))/1000));
+  N('s75raw','s max — whitewood 75×75','m','min(ply,shear,bend,defl)·target',()=>Math.min(
+    V.sPly, V.Fvw*I('wb_')*I('wd_')/(900*V.wu_sl*gx),
+    V.Fbw*V.Zw*10/(1e6*V.wu_sl*gx**2),
+    145*I('Ew')*V.Iw/(360*V.ws_sl*(gx*1000)**3))*T);
+  N('s75','75×75 rounded (0=infeasible)','m','round-down',()=>roundDown(V.s75raw,S_SET,0));
+  N('s100raw','s max — whitewood 100×100','m','min(...)·target',()=>Math.min(
+    V.sPly, V.Fvw*100*100/(900*V.wu_sl*gx),
+    V.Fbw*V.Z100*10/(1e6*V.wu_sl*gx**2),
+    145*I('Ew')*V.I100/(360*V.ws_sl*(gx*1000)**3))*T);
+  N('s100','100×100 rounded','m','round-down',()=>roundDown(V.s100raw,S_SET,0));
+  N('sAluraw','s max — aluminium secondary','m','min(...)·target',()=>Math.min(
+    V.sPly, 10*I('Ma')/(V.wu_sl*gx**2), I('Va')/(0.6*V.wu_sl*gx),
+    145*I('Ea')*I('Ia')/(360*V.ws_sl*(gx*1000)**3))*T);
+  N('sAlu','aluminium rounded','m','round-down',()=>roundDown(V.sAluraw,S_SET,0));
+  const secType=N('secType','Selected secondary (1/2/3)','-','cascade 75→100→alu',()=>V.s75>0?1:(V.s100>0?2:3));
+  const secText=['','Whitewood 75x75','Whitewood 100x100','Aluminium beam'][secType];
+  N('sProp','PROPOSED joist spacing','m','per selected member',()=>[0,V.s75,V.s100,V.sAlu][V.secType]);
+  N('bsec','selected b=d','mm','choose',()=>[0,75,100,0][V.secType]);
+  N('Zsec','selected Z','mm3','choose',()=>[0,V.Zw,V.Z100,0][V.secType]);
+  N('Isec','selected I','mm4','choose',()=>[0,V.Iw,V.I100,I('Ia')][V.secType]);
+  N('Esec','selected E','N/mm2','choose',()=>[0,I('Ew'),I('Ew'),I('Ea')][V.secType]);
+
+  const pw_expr=0.613*I('Kz')*I('Kzt')*I('Kd')*I('Vw')**2/1000*I('Gf')*I('Cf')*I('phi');
+  N('kw','Wind interaction term (8/9)Mw/Ma','-','AISC H1-1 reserve',()=>(8/9)*(pw_expr*gx*I('lift')**2/8)/(0.66*I('Fy')*I('Stube')/1e6));
+  N('gyCu','gy max — standard axial+wind','m','(SWL(1−kw)−sw)/(wu·gx)',()=>(V.SWL*(1-V.kw)-I('selfwt'))/(V.wu_sl*gx));
+  N('gyM','gy max — alu bending','m','√(10Ma/(wu·gx))',()=>Math.sqrt(I('Ma')*10/(V.wu_sl*gx)));
+  N('gyV','gy max — alu shear','m','Va/(0.6wu·gx)',()=>I('Va')/(0.6*V.wu_sl*gx));
+  N('gyD','gy max — alu deflection','m','∛(145EI/(360ws·gx))',()=>Math.cbrt(145*I('Ea')*I('Ia')/(360*V.ws_sl*gx))/1000);
+  N('gyMax','gy limit','m','min(gyCu, target·min(M,V,D))',()=>Math.min(V.gyCu,Math.min(V.gyM,V.gyV,V.gyD)*T));
+  N('gyProp','PROPOSED slab grid Y','m','Cuplock ledger round-down',()=>roundDown(V.gyMax,LEDGERS,0.6));
+  const gyWarn=V.gyMax<0.6;
+  N('gxSug','Suggested gx (if warning)','m','largest ledger giving gy=0.6',()=>roundDown((V.SWL*(1-V.kw)-I('selfwt'))/(V.wu_sl*0.6),LEDGERS,0.6));
+  if(gyWarn)warnings.push({type:'error',msg:`Grid infeasible: required gy < 0.6 m at gx=${gx}. Reduce gx — suggested gx = ${V.gxSug} m.`});
+
+  N('bxCu','bx max — standard axial+wind','m','(SWL(1−kw)−sw)/(wu·by)',()=>(V.SWL*(1-V.kw)-I('selfwt'))/(V.wu_bm*by));
+  N('bxM','bx max — alu bending','m','10Ma/(wu·by²)',()=>I('Ma')*10/(V.wu_bm*by**2));
+  N('bxV','bx max — alu shear','m','Va/(0.6wu·by)',()=>I('Va')/(0.6*V.wu_bm*by));
+  N('bxD','bx max — alu deflection','m','(by/n)·145EI/(ws·by⁴)',()=>(by*1000/n)*145*I('Ea')*I('Ia')/(V.ws_bm*(by*1000)**4));
+  N('bxMax','bx limit','m','min(bxCu, target·min(M,V,D))',()=>Math.min(V.bxCu,Math.min(V.bxM,V.bxV,V.bxD)*T));
+  N('bxProp','PROPOSED beam grid X','m','ledger round-down',()=>roundDown(V.bxMax,LEDGERS,0.6));
+
+  N('pPly','p max — plywood','m','min(shear,bend,defl)',()=>Math.min(
+    I('Fsp')*I('IbQ')/(600*V.wu_bm),
+    Math.sqrt(I('Fbp')*I('Zp')*10/(1e6*V.wu_bm)),
+    Math.cbrt(145*I('Ep')*I('Ip')/(360*V.ws_bm))/1000));
+  N('p75raw','p max — whitewood 75×75','m','min(...)·target',()=>Math.min(
+    V.pPly, V.Fvw*I('wb_')*I('wd_')/(900*V.wu_bm*V.bxProp),
+    V.Fbw*V.Zw*10/(1e6*V.wu_bm*V.bxProp**2),
+    145*I('Ew')*V.Iw/(360*V.ws_bm*(V.bxProp*1000)**3))*T);
+  N('p75','75×75 rounded','m','round-down',()=>roundDown(V.p75raw,P_SET,0));
+  N('p100raw','p max — whitewood 100×100','m','min(...)·target',()=>Math.min(
+    V.pPly, V.Fvw*100*100/(900*V.wu_bm*V.bxProp),
+    V.Fbw*V.Z100*10/(1e6*V.wu_bm*V.bxProp**2),
+    145*I('Ew')*V.I100/(360*V.ws_bm*(V.bxProp*1000)**3))*T);
+  N('p100','100×100 rounded','m','round-down',()=>roundDown(V.p100raw,P_SET,0));
+  N('pAluraw','p max — aluminium secondary','m','min(...)·target',()=>Math.min(
+    V.pPly, 10*I('Ma')/(V.wu_bm*V.bxProp**2), I('Va')/(0.6*V.wu_bm*V.bxProp),
+    145*I('Ea')*I('Ia')/(360*V.ws_bm*(V.bxProp*1000)**3))*T);
+  N('pAlu','aluminium rounded','m','round-down',()=>roundDown(V.pAluraw,P_SET,0));
+  const pType=N('pType','Selected purlin member (1/2/3)','-','cascade',()=>V.p75>0?1:(V.p100>0?2:3));
+  const pText=['','Whitewood 75x75','Whitewood 100x100','Aluminium beam'][pType];
+  N('pProp','PROPOSED purlin spacing','m','per selected member',()=>[0,V.p75,V.p100,V.pAlu][V.pType]);
+  N('bpec','purlin selected b=d','mm','choose',()=>[0,75,100,0][V.pType]);
+  N('Zpec','purlin selected Z','mm3','choose',()=>[0,V.Zw,V.Z100,0][V.pType]);
+  N('Ipec','purlin selected I','mm4','choose',()=>[0,V.Iw,V.I100,I('Ia')][V.pType]);
+  N('Epec','purlin selected E','N/mm2','choose',()=>[0,I('Ew'),I('Ew'),I('Ea')][V.pType]);
+
+  /* ---- ADOPTED (override = the Excel blue override cells) ---- */
+  const s=N('joist_sp','ADOPTED joist spacing','m','override or proposal',()=>V.sProp);
+  const gy=N('slab_gy','ADOPTED slab grid Y','m','override or proposal',()=>V.gyProp);
+  const bx=N('beam_gx','ADOPTED beam grid X','m','override or proposal',()=>V.bxProp);
+  const p=N('purlin_sp','ADOPTED purlin spacing','m','override or proposal',()=>V.pProp);
+  N('Pgov','Governing standard load P','kN','wu·gx·gy+sw',()=>V.wu_sl*gx*V.slab_gy+I('selfwt'));
+  N('soleProp','PROPOSED sole board side','mm','max(400,⌈√(P/q)⌉₅₀)',()=>Math.max(400,Math.ceil(Math.sqrt(V.Pgov/I('soil'))*1000/50)*50));
+  const sole=N('sole','ADOPTED sole board side','mm','override or proposal',()=>V.soleProp);
+
+  /* ================= SLAB CHECKS ================= */
+  const Mply=N('Mply','Plywood M','kN.m/m','wu·s²/10',()=>V.wu_sl*V.joist_sp**2/10);
+  CH('Slab','Plywood — bending fb','fb = M·10⁶/Zp',Mply*1e6/I('Zp'),'N/mm2',I('Fbp'),'span = joist spacing');
+  CH('Slab','Plywood — shear fs','fs = 0.6wu·s·10³/(Ib/Q)',0.6*V.wu_sl*V.joist_sp*1000/I('IbQ'),'N/mm2',I('Fsp'));
+  CH('Slab','Plywood — deflection','δ = ws·s⁴/(145EI)',V.ws_sl*(V.joist_sp*1000)**4/(145*I('Ep')*I('Ip')),'mm',V.joist_sp*1000/n,'limit L/'+n);
+  const wl=N('wl','Joist line load wu','kN/m','wu·s',()=>V.wu_sl*V.joist_sp);
+  const wls=N('wls','Joist line load ws','kN/m','ws·s',()=>V.ws_sl*V.joist_sp);
+  const Mj=N('Mj','Joist M','kN.m','wl·gx²/10',()=>V.wl*gx**2/10);
+  const Vj=N('Vj','Joist V','kN','0.6·wl·gx',()=>0.6*V.wl*gx);
+  const t3=V.secType===3;
+  CH('Slab',`Secondary (${secText}) — bending`,t3?'M ≤ Ma':'fb = M·10⁶/Z',t3?Mj:Mj*1e6/V.Zsec,t3?'kN.m':'N/mm2',t3?I('Ma'):V.Fbw,'member auto-selected');
+  CH('Slab',`Secondary (${secText}) — shear`,t3?'V ≤ Va':'τ = 1.5V·10³/(b·d)',t3?Vj:1.5*Vj*1000/(V.bsec*V.bsec),t3?'kN':'N/mm2',t3?I('Va'):V.Fvw);
+  CH('Slab','Secondary — deflection','δ = wls·gx⁴/(145EI)',V.wls*(gx*1000)**4/(145*V.Esec*V.Isec),'mm',gx*1000/n);
+  const al=N('al','Alu line load wu','kN/m','wu·gx',()=>V.wu_sl*gx);
+  const als=N('als','Alu line load ws','kN/m','ws·gx',()=>V.ws_sl*gx);
+  CH('Slab','Aluminium primary — bending M','M = al·gy²/10',al*V.slab_gy**2/10,'kN.m',I('Ma'),'continuous ≥3 spans');
+  CH('Slab','Aluminium primary — shear V','V = 0.6·al·gy',0.6*al*V.slab_gy,'kN',I('Va'));
+  CH('Slab','Aluminium primary — deflection','δ = als·gy⁴/(145EI)',als*(V.slab_gy*1000)**4/(145*I('Ea')*I('Ia')),'mm',V.slab_gy*1000/n);
+  const trib=N('trib','Tributary area','m2','gx·gy',()=>gx*V.slab_gy);
+  const Psl=N('Psl','Standard axial P (slab)','kN','wu·A+sw',()=>V.wu_sl*V.trib+I('selfwt'));
+  CH('Slab','Cuplock standard (slab) — axial','P = wu·A+sw ≤ SWL_eff',Psl,'kN',SWL,`SWL_eff incl. tube factor ${I('tubef')}`);
+  const lam=N('lam','Slenderness λ','-','K·L/r',()=>I('lift')*1000/I('rst'));
+  N('scr','Euler σcr','N/mm2','π²E/λ²',()=>Math.PI**2*I('Esteel')/V.lam**2);
+  N('Pcr','Euler Pcr','kN','σcr·A',()=>V.scr*I('Ast')/1000);
+  const Mw=N('Mw','Wind moment on lift Mw','kN.m','pw·gx·lift²/8',()=>pw_expr*gx*I('lift')**2/8);
+  const Mat=N('Mat','Tube Ma','kN.m','0.66Fy·S',()=>0.66*I('Fy')*I('Stube')/1e6);
+  CH('Slab','Combined axial + wind (AISC H1-1)','P/SWL+(8/9)Mw/Ma ≤ 1',Psl/SWL+(8/9)*Mw/Mat,'-',1.0);
+
+  /* ================= BEAM CHECKS ================= */
+  const bwl=N('bwl','Purlin line load wu','kN/m','wu·p',()=>V.wu_bm*V.purlin_sp);
+  const bwls=N('bwls','Purlin line load ws','kN/m','ws·p',()=>V.ws_bm*V.purlin_sp);
+  const bMj=N('bMj','Purlin M','kN.m','bwl·bx²/10',()=>V.bwl*V.beam_gx**2/10);
+  const bVj=N('bVj','Purlin V','kN','0.6·bwl·bx',()=>0.6*V.bwl*V.beam_gx);
+  const pt3=V.pType===3;
+  CH('Beam',`Purlin (${pText}) — bending`,pt3?'M ≤ Ma':'fb = M·10⁶/Z',pt3?bMj:bMj*1e6/V.Zpec,pt3?'kN.m':'N/mm2',pt3?I('Ma'):V.Fbw);
+  CH('Beam',`Purlin (${pText}) — shear`,pt3?'V ≤ Va':'τ = 1.5V·10³/(b·d)',pt3?bVj:1.5*bVj*1000/(V.bpec*V.bpec),pt3?'kN':'N/mm2',pt3?I('Va'):V.Fvw);
+  CH('Beam','Purlin — deflection','δ = bwls·bx⁴/(145EI)',V.bwls*(V.beam_gx*1000)**4/(145*V.Epec*V.Ipec),'mm',V.beam_gx*1000/n);
+  const bal=N('bal','Beam alu line load wu','kN/m','wu·bx',()=>V.wu_bm*V.beam_gx);
+  const bals=N('bals','Beam alu line load ws','kN/m','ws·bx',()=>V.ws_bm*V.beam_gx);
+  CH('Beam','Aluminium primary — bending M','M = bal·by²/10',bal*by**2/10,'kN.m',I('Ma'));
+  CH('Beam','Aluminium primary — shear V','V = 0.6·bal·by',0.6*bal*by,'kN',I('Va'));
+  CH('Beam','Aluminium primary — deflection','δ = bals·by⁴/(145EI)',bals*(by*1000)**4/(145*I('Ea')*I('Ia')),'mm',by*1000/n);
+  const Pbm=N('Pbm','Standard axial P (beam)','kN','wu·bx·by+sw',()=>V.wu_bm*V.beam_gx*by+I('selfwt'));
+  CH('Beam','Cuplock standard (beam) — axial','P ≤ SWL_eff',Pbm,'kN',SWL);
+
+  /* ================= WIND / STABILITY / BASE ================= */
+  const qz=N('qz','qz','kN/m2','0.613KzKztKd·V²',()=>0.613*I('Kz')*I('Kzt')*I('Kd')*I('Vw')**2/1000);
+  const pw=N('pw','p_wind','kN/m2','qz·Gf·Cf·φ',()=>V.qz*I('Gf')*I('Cf')*I('phi'));
+  const Fwl=N('Fwl','Fw per std per lift','kN','pw·gx·lift',()=>V.pw*gx*I('lift'));
+  const Fwh=N('Fwh','Fw per line full height','kN','pw·gx·H',()=>V.pw*gx*I('H'));
+  const l25=N('l25','2.5% lateral','kN','0.025·P',()=>0.025*V.Psl);
+  const gov=N('gov','Governing lateral','kN','max(2.5%,wind)',()=>Math.max(V.l25,V.Fwl));
+  CH('Wind','Bracing coupler @45°','F/cos45 ≤ coupler SWL',gov/Math.cos(Math.PI/4),'kN',I('coupler'));
+  const Mot=N('Mot','Overturning M','kN.m','Fwh·H/2',()=>V.Fwh*I('H')/2);
+  const Mr=N('Mr','Restoring M','kN.m','P·gx/2',()=>V.Psl*gx/2);
+  CH('Wind','Stability — overturning FoS','FoS = Mr/Mot ≥ 1.5',Mr/Mot,'-',1.5,'','fos');
+  CH('Wind','Base bearing on RC slab','P/A_plate',Psl/((I('bp')/1000)**2),'kN/m2',I('rc'));
+  CH('Wind','Base bearing on soil (sole)','P/A_sole',Psl/((V.sole/1000)**2),'kN/m2',I('soil'),`sole ${V.sole}×${V.sole} mm`);
+
+  /* ================= JACKS ================= */
+  CH('Jacks','U-head — axial vs SWL','P ≤ jack SWL',Psl,'kN',I('jSWL'),'SWL valid ext ≤300 mm');
+  CH('Jacks','Base jack — axial vs SWL','P ≤ jack SWL',Psl,'kN',I('jSWL'));
+  const jI=N('jI','Spindle I','mm4','π/64·d⁴',()=>Math.PI/64*I('jdia')**4);
+  const jPcr=N('jPcr','Spindle Euler Pcr','kN','π²EI/(K·A)²',()=>Math.PI**2*I('Esteel')*V.jI/(I('jK')*I('jExtMax'))**2/1000);
+  const jPall=N('jPall','Spindle allowable','kN','Pcr/FoS',()=>V.jPcr/I('jFoS'));
+  CH('Jacks','Base jack — spindle buckling','P ≤ Pcr/FoS @max ext',Psl,'kN',jPall);
+  CH('Jacks','Base plate bearing on sole board','σ = P/A_plate ≤ f_c⊥',Psl*1000/(I('bp')*I('bp')),'N/mm2',I('timPerp'));
+  CH('Jacks','Jack extension (design vs max)','ext ≤ ext_max',I('jExt'),'mm',I('jExtMax'));
+
+  /* ---- Summary meta ---- */
+  const stab=checks.find(c=>c.mode==='fos');
+  const util=checks.filter(c=>c.mode!=='fos').map(c=>c.ratio);
+  const overall=Math.max(...util);
+  const allSafe=checks.every(c=>c.status==='PASS');
+  if(I('tubef')<1.0)warnings.push({type:'warn',msg:'Used/rental tube: SWL_eff = '+SWL.toFixed(2)+' kN.'});
+  if(secType===3)warnings.push({type:'warn',msg:'Timber infeasible for slab joists — aluminium secondary auto-substituted.'});
+  if(pType===3)warnings.push({type:'warn',msg:'Timber infeasible for beam purlins — aluminium secondary auto-substituted.'});
+  return {nodes,checks,warnings,meta:{secText,pText,overall,allSafe,
+    config:{gx,gy:V.slab_gy,s:V.joist_sp,bx:V.beam_gx,by,p:V.purlin_sp,sole:V.sole,SWL,P:V.Psl,Pbm:V.Pbm,FoS:stab?stab.value:0}}};
+}
+if(typeof module!=='undefined')module.exports={compute,INPUT_DEFS,LEDGERS};
+
+/*==== app.js ====*/
+/* ================= Adel-Shoring Calc — App ================= */
+/* Safe storage (in-memory fallback keeps the app functional anywhere) */
+const mem={};const store={
+ get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},
+ set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}},
+ del(k){try{localStorage.removeItem(k)}catch(e){delete mem[k]}}};
+
+const PROJECT_FIELDS=[
+ ['companyName','Company Name'],['projectName','Project Name'],['projectNo','Project Number'],
+ ['location','Project Location'],['client','Client'],['consultant','Consultant'],['contractor','Contractor'],
+ ['drawingNo','Drawing Number'],['revision','Revision'],['engineer','Engineer'],['checkedBy','Checked By'],
+ ['docNo','Document Number'],['date','Date'],['notes','Notes']];
+const LEDGER_OPTS=[0.6,0.9,1.0,1.2,1.25,1.3,1.6,1.8,2.0,2.4];
+
+let state={project:{date:new Date().toISOString().slice(0,10)},inputs:{},overrides:{},logo:null,tab:'proj'};
+INPUT_DEFS.forEach(d=>state.inputs[d[0]]=d[3]);
+try{const s=store.get('asc:auto');if(s){const p=JSON.parse(s);state={...state,...p,inputs:{...state.inputs,...p.inputs}}}}catch(e){}
+
+let R=null; // last compute result
+function num(v,dp){if(v===undefined||v===null||isNaN(v))return'—';
+ const a=Math.abs(v);dp=dp??(a>=100?1:a>=1?3:4);return Number(v).toLocaleString('en-US',{maximumFractionDigits:dp,minimumFractionDigits:0})}
+
+/* ---------- validation ---------- */
+function validateInputs(){
+ const errs=[];
+ INPUT_DEFS.forEach(([k,label,unit,def,min,max])=>{
+  const v=Number(state.inputs[k]);
+  if(isNaN(v))errs.push({k,msg:`${label}: value required`});
+  else if(v<min||v>max)errs.push({k,msg:`${label} = ${v} out of range [${min} – ${max}] ${unit}`});
+ });
+ if(!LEDGER_OPTS.includes(Number(state.inputs.gx)))errs.push({k:'gx',msg:'gx must be a Cuplock ledger size'});
+ if(!LEDGER_OPTS.includes(Number(state.inputs.by)))errs.push({k:'by',msg:'by must be a Cuplock ledger size'});
+ if(Number(state.inputs.jExt)>Number(state.inputs.jExtMax))errs.push({k:'jExt',msg:'Jack design extension exceeds max'});
+ return errs;
+}
+
+/* ---------- live recompute ---------- */
+function recalc(){
+ const errs=validateInputs();
+ R=errs.length?null:compute(state.inputs,state.overrides);
+ store.set('asc:auto',JSON.stringify({project:state.project,inputs:state.inputs,overrides:state.overrides,logo:state.logo,tab:state.tab}));
+ render(errs);
+}
+
+/* ---------- UI ---------- */
+const TABS=[['proj','Project Info'],['des','Design Inputs'],['mat','Materials & Parameters'],['prop','Proposal & Overrides'],['res','Results'],['note','Calculation Note']];
+function render(errs){
+ document.getElementById('tabs').innerHTML=TABS.map(([id,l])=>`<button class="${state.tab===id?'active':''}" onclick="setTab('${id}')">${l}</button>`).join('');
+ const ui=document.getElementById('appUI'),note=document.getElementById('noteArea');
+ ui.style.display=state.tab==='note'?'none':'block';
+ note.style.display=state.tab==='note'?'block':'none';
+ if(state.logo)document.getElementById('hdrLogo').src=state.logo;
+ if(state.tab==='note'){note.innerHTML=buildNoteHTML();return}
+ let h='';
+ if(errs&&errs.length)h+=`<div class="card"><h2>Input Validation</h2>${errs.map(e=>`<div class="msg error">⛔ ${e.msg}</div>`).join('')}</div>`;
+ if(R&&R.warnings.length)h+=`<div class="card">${R.warnings.map(w=>`<div class="msg ${w.type==='error'?'error':'warn'}">${w.type==='error'?'⛔':'⚠️'} ${w.msg}</div>`).join('')}</div>`;
+ if(state.tab==='proj')h+=projUI();
+ if(state.tab==='des')h+=inputsUI('P');
+ if(state.tab==='mat')h+=inputsUI('C');
+ if(state.tab==='prop')h+=propUI();
+ if(state.tab==='res')h+=resultsUI();
+ ui.innerHTML=h;
+}
+function setTab(t){state.tab=t;recalc()}
+function projUI(){
+ return `<div class="card"><h2>Project Information</h2>
+ <div class="grid">
+  <div class="f"><label>Company Logo</label><input type="file" accept="image/*" onchange="loadLogo(this)">${state.logo?'<img src="'+state.logo+'" style="max-height:46px;margin-top:4px">':''}</div>
+  ${PROJECT_FIELDS.map(([k,l])=>k==='notes'
+    ?`<div class="f" style="grid-column:1/-1"><label>${l}</label><textarea rows="2" oninput="setProj('${k}',this.value)">${state.project[k]||''}</textarea></div>`
+    :`<div class="f"><label>${l}</label><input type="${k==='date'?'date':'text'}" value="${state.project[k]||''}" oninput="setProj('${k}',this.value)"></div>`).join('')}
+ </div></div>`;
+}
+function setProj(k,v){state.project[k]=v;store.set('asc:auto',JSON.stringify({project:state.project,inputs:state.inputs,overrides:state.overrides,logo:state.logo,tab:state.tab}))}
+function loadLogo(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{state.logo=r.result;recalc()};r.readAsDataURL(f)}
+function inputsUI(group){
+ const title=group==='P'?'Design Inputs (primary)':'Materials & Calculation Parameters (edit only if specifications change)';
+ return `<div class="card"><h2>${title}</h2><div class="grid">`+INPUT_DEFS.filter(d=>d[6]===group).map(([k,l,u,def,min,max])=>{
+  const v=state.inputs[k];const bad=isNaN(Number(v))||v<min||v>max;
+  if(k==='gx'||k==='by')return `<div class="f"><label>${l}</label><select onchange="setInp('${k}',this.value)">${LEDGER_OPTS.map(o=>`<option ${Number(v)===o?'selected':''}>${o}</option>`).join('')}</select><span class="u">m — Cuplock ledger</span></div>`;
+  if(k==='tubef')return `<div class="f"><label>${l}</label><select onchange="setInp('${k}',this.value)"><option value="1" ${v==1?'selected':''}>1.0 — Sound tube</option><option value="0.8" ${v==0.8?'selected':''}>0.8 — Used / rental</option></select></div>`;
+  return `<div class="f"><label>${l}</label><input class="${bad?'err':''}" type="number" step="any" value="${v}" oninput="setInp('${k}',this.value)"><span class="u">${u} &nbsp; [${min} – ${max}]</span></div>`;
+ }).join('')+`</div></div>`;
+}
+function setInp(k,v){state.inputs[k]=Number(v);recalc()}
+function setOv(k,v){if(v===''||v===null)delete state.overrides[k];else state.overrides[k]=Number(v);recalc()}
+function resetOv(k){delete state.overrides[k];recalc()}
+function resetAllOverrides(){state.overrides={};recalc()}
+function propUI(){
+ if(!R)return'';
+ const cfg=R.meta.config;
+ const KEY=['sProp','secText:txt','gyProp','bxProp','pProp','soleProp','Pgov','gxSug'];
+ const propNodes=R.nodes.filter(n=>['sPly','s75raw','s75','s100raw','s100','sAluraw','sAlu','secType','sProp','kw','gyCu','gyM','gyV','gyD','gyMax','gyProp','gxSug','bxCu','bxM','bxV','bxD','bxMax','bxProp','pPly','p75raw','p75','p100raw','p100','pAluraw','pAlu','pType','pProp','Pgov','soleProp'].includes(n.key));
+ const adopted=R.nodes.filter(n=>['joist_sp','slab_gy','beam_gx','purlin_sp','sole'].includes(n.key));
+ const others=R.nodes.filter(n=>!propNodes.includes(n)&&!adopted.includes(n));
+ const row=n=>`<tr class="ovRow"><td>${n.label} <span class="small">(${n.key})</span>${n.overridden?' <span class="pill ovTag">OVERRIDE</span>':''}</td>
+   <td class="small">${n.formula}</td><td class="num">${num(n.value)}</td><td>${n.unit}</td>
+   <td><input type="number" step="any" placeholder="manual" value="${n.overridden?state.overrides[n.key]:''}" onchange="setOv('${n.key}',this.value)" class="${n.overridden?'ovr':''}"></td>
+   <td><button class="rst" onclick="resetOv('${n.key}')">Reset</button></td></tr>`;
+ return `<div class="card"><h2>Adopted Configuration (live)</h2>
+   <div class="summary-cards">
+    <div class="sc"><div class="l">Slab grid gx × gy</div><div class="v">${cfg.gx} × ${cfg.gy} m</div></div>
+    <div class="sc"><div class="l">Secondary (slab)</div><div class="v" style="font-size:14px">${R.meta.secText} @ ${cfg.s*1000} mm</div></div>
+    <div class="sc"><div class="l">Beam grid bx × by</div><div class="v">${cfg.bx} × ${cfg.by} m</div></div>
+    <div class="sc"><div class="l">Purlin</div><div class="v" style="font-size:14px">${R.meta.pText} @ ${cfg.p*1000} mm</div></div>
+    <div class="sc"><div class="l">Sole board</div><div class="v">${cfg.sole} × ${cfg.sole} mm</div></div>
+    <div class="sc"><div class="l">Standard load P</div><div class="v">${num(cfg.P,2)} kN</div></div>
+   </div></div>
+ <div class="card"><h2>Adopted values — type a manual value to override the proposal</h2>
+   <table><tr><th>Quantity</th><th>Basis</th><th>Value</th><th>Unit</th><th>Override</th><th></th></tr>${adopted.map(row).join('')}</table></div>
+ <div class="card"><h2>Automatic Grid Proposal (all intermediate values overridable)</h2>
+   <table><tr><th>Quantity</th><th>Formula</th><th>Value</th><th>Unit</th><th>Override</th><th></th></tr>${propNodes.map(row).join('')}</table></div>
+ <div class="card"><h2>All other computed values</h2>
+   <table><tr><th>Quantity</th><th>Formula</th><th>Value</th><th>Unit</th><th>Override</th><th></th></tr>${others.map(row).join('')}</table></div>`;
+}
+function resultsUI(){
+ if(!R)return'<div class="card"><div class="msg error">Fix input validation errors to see results.</div></div>';
+ const ov=Object.keys(state.overrides).length;
+ const badge=R.meta.allSafe?`<span class="pill" style="background:var(--green);color:var(--greenT)">ALL SAFE — governing ${R.meta.overall.toFixed(2)}</span>`
+   :`<span class="pill" style="background:var(--red);color:var(--redT)">REVIEW — governing ${R.meta.overall.toFixed(2)}</span>`;
+ const rows=R.checks.map(c=>`<tr><td>${c.sheet}</td><td>${c.desc}</td><td class="small">${c.formula}</td>
+   <td class="num">${num(c.value)} ${c.unit}</td><td class="num">${num(c.allow)} ${c.unit}</td>
+   <td class="ratioC">${c.ratio.toFixed(2)}</td><td class="${c.status==='PASS'?'pass':'fail'}">${c.status}</td>
+   <td class="small">${c.remark}</td></tr>`).join('');
+ return `<div class="card"><h2>Results ${badge} ${ov?`<span class="pill ovTag">${ov} override(s) active</span>`:''}</h2>
+  <div style="overflow:auto;max-height:70vh"><table>
+  <tr><th>Sheet</th><th>Description</th><th>Formula</th><th>Calculated</th><th>Allowable</th><th>Ratio</th><th>PASS/FAIL</th><th>Remarks</th></tr>${rows}</table></div></div>`;
+}
+
+/* ---------- Projects (save / load) ---------- */
+function projList(){try{return JSON.parse(store.get('asc:projects')||'{}')}catch(e){return{}}}
+function saveProjectDlg(){
+ const name=prompt('Project save name:',state.project.projectName||'Project 1');if(!name)return;
+ const all=projList();all[name]={project:state.project,inputs:state.inputs,overrides:state.overrides,logo:state.logo,saved:new Date().toISOString()};
+ store.set('asc:projects',JSON.stringify(all));alert('Saved ✓');toggleProjects(true);
+}
+function toggleProjects(force){
+ const p=document.getElementById('projectsPanel');
+ const show=force===true?true:p.style.display==='none';
+ p.style.display=show?'block':'none';if(!show)return;
+ const all=projList();const keys=Object.keys(all);
+ p.innerHTML=`<h2>Saved Projects</h2>`+(keys.length?keys.map(k=>
+  `<div style="display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid #eef2f7">
+   <b style="flex:1">${k}</b><span class="small">${(all[k].saved||'').slice(0,16).replace('T',' ')}</span>
+   <button class="btn" onclick="loadProject('${k.replace(/'/g,"\\'")}')">Load</button>
+   <button class="rst" onclick="delProject('${k.replace(/'/g,"\\'")}')">Delete</button></div>`).join('')
+  :'<div class="small">No saved projects yet.</div>');
+}
+function loadProject(k){const all=projList();if(!all[k])return;const p=all[k];
+ state={...state,project:p.project||{},inputs:{...state.inputs,...p.inputs},overrides:p.overrides||{},logo:p.logo||null};recalc();toggleProjects(true)}
+function delProject(k){const all=projList();delete all[k];store.set('asc:projects',JSON.stringify(all));toggleProjects(true)}
+
+/* ---------- Calculation Note (print / PDF source) ---------- */
+function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function buildNoteHTML(){
+ if(!R)return'<div class="msg error">Fix validation errors first.</div>';
+ const P=state.project,c=R.meta.config;
+ const kv=PROJECT_FIELDS.filter(f=>f[0]!=='notes').map(([k,l])=>`<tr><td>${l}</td><td>${esc(P[k])||'—'}</td></tr>`).join('');
+ const inpRows=INPUT_DEFS.filter(d=>d[6]==='P').map(d=>`<tr><td>${d[1]}</td><td class="num">${num(state.inputs[d[0]])}</td><td>${d[2]}</td></tr>`).join('');
+ const sheets=['Slab','Beam','Wind','Jacks'];
+ const secTables=sheets.map(sh=>{
+  const rows=R.checks.filter(x=>x.sheet===sh).map(x=>`<tr><td>${x.desc}${x.remark?` <i class="small">(${x.remark})</i>`:''}</td><td class="small">${x.formula}</td><td class="num">${num(x.value)} ${x.unit}</td><td class="num">${num(x.allow)}</td><td style="text-align:center">${x.ratio.toFixed(2)}</td><td class="${x.status==='PASS'?'pass':'fail'}">${x.status}</td></tr>`).join('');
+  return `<h3>${({Slab:'Slab Formwork Verification',Beam:'Beam Formwork Verification',Wind:'Wind, Bracing, Stability & Base Bearing',Jacks:'U-Head & Adjustable Base Jack'})[sh]}</h3>
+   <table class="np"><tr><th>Check</th><th>Formula</th><th>Calculated</th><th>Allowable</th><th>Ratio</th><th>Status</th></tr>${rows}</table>`;}).join('');
+ const ovList=R.nodes.filter(n=>n.overridden).map(n=>`${n.label} = ${num(n.value)} ${n.unit}`).join('; ');
+ return `<div class="note">
+  ${state.logo?`<img class="logoP" src="${state.logo}">`:''}
+  <div class="band">DESIGN CALCULATION NOTE</div>
+  <div class="band2">Cuplock Falsework — Slab &amp; Beam Vertical Support &nbsp;|&nbsp; ${esc(P.companyName)||'Adel-Shoring Calc'}</div>
+  <table class="kv np">${kv}</table>
+  ${P.notes?`<p><b>Notes:</b> ${esc(P.notes)}</p>`:''}
+  <h3>1. Design Inputs</h3><table class="np"><tr><th>Parameter</th><th>Value</th><th>Unit</th></tr>${inpRows}</table>
+  <h3>2. Adopted Configuration (auto-proposed from slab thickness &amp; beam size)</h3>
+  <table class="kv np">
+   <tr><td>Slab grid gx × gy</td><td>${c.gx} × ${c.gy} m &nbsp; — secondary: <b>${R.meta.secText} @ ${c.s*1000} mm</b></td></tr>
+   <tr><td>Beam grid bx × by</td><td>${c.bx} × ${c.by} m &nbsp; — purlins: <b>${R.meta.pText} @ ${c.p*1000} mm</b></td></tr>
+   <tr><td>Sole board / SWL_eff</td><td>${c.sole} × ${c.sole} mm &nbsp; | &nbsp; Cuplock SWL_eff = ${num(c.SWL,2)} kN</td></tr>
+   <tr><td>Governing standard load</td><td>P = ${num(c.P,2)} kN &nbsp; | &nbsp; Overturning FoS = ${num(c.FoS,2)}</td></tr>
+  </table>
+  ${ovList?`<div class="msg warn np"><b>Manual overrides active:</b> ${ovList}</div>`:''}
+  ${secTables}
+  <h3>Final Summary</h3>
+  <div class="concl ${R.meta.allSafe?'':'conclF'}">ENGINEERING CONCLUSION — ${R.meta.allSafe?'ACCEPTED: all checks SAFE':'REVIEW REQUIRED: one or more checks FAIL'} &nbsp; (governing utilisation ${R.meta.overall.toFixed(2)})</div>
+  <p class="small">Conditions: aluminium primaries continuous over ≥3 standards; diagonal bracing every lift + plan bracing (K = 1.0); jack/U-head extension ≤ ${num(state.inputs.jExtMax)} mm; concentrated construction loads distributed by spreader boards/runways.</p>
+  <h3>Signatures</h3>
+  <table class="sig np"><tr><th>Prepared (Engineer)</th><th>Checked By</th><th>Approved (TWC)</th></tr>
+  <tr><td>${esc(P.engineer)||''}<br>Date: ${esc(P.date)||''}</td><td>${esc(P.checkedBy)||''}<br>Date:</td><td><br>Date:</td></tr></table>
+  <p class="small">Document: ${esc(P.docNo)||'—'} &nbsp; Rev ${esc(P.revision)||'—'} &nbsp; | &nbsp; Generated by Adel-Shoring Calc — calculations mirror the reference Excel workbook 1:1.</p>
+ </div>`;
+}
+function printNote(){state.tab='note';recalc();setTimeout(()=>window.print(),150)}
+function exportPdf(){printNote()} /* browser Print → Save as PDF (offline-safe, no external libs) */
+
+/* ================= Minimal ZIP writer (store, CRC32) ================= */
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c}return t})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC_T[(c^u8[i])&0xFF]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+const enc=s=>new TextEncoder().encode(s);
+function buildZip(files){ // files:[{name,data:Uint8Array}]
+ const parts=[],cd=[];let off=0;
+ for(const f of files){
+  const n=enc(f.name),d=f.data,crc=crc32(d);
+  const lh=new Uint8Array(30+n.length);const dv=new DataView(lh.buffer);
+  dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint16(8,0,true);
+  dv.setUint32(14,crc,true);dv.setUint32(18,d.length,true);dv.setUint32(22,d.length,true);
+  dv.setUint16(26,n.length,true);lh.set(n,30);
+  parts.push(lh,d);
+  const ce=new Uint8Array(46+n.length);const cv=new DataView(ce.buffer);
+  cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);
+  cv.setUint32(16,crc,true);cv.setUint32(20,d.length,true);cv.setUint32(24,d.length,true);
+  cv.setUint16(28,n.length,true);cv.setUint32(42,off,true);ce.set(n,46);
+  cd.push(ce);off+=lh.length+d.length;
+ }
+ const cdLen=cd.reduce((a,b)=>a+b.length,0);
+ const eocd=new Uint8Array(22);const ev=new DataView(eocd.buffer);
+ ev.setUint32(0,0x06054b50,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);
+ ev.setUint32(12,cdLen,true);ev.setUint32(16,off,true);
+ return new Blob([...parts,...cd,eocd]);
+}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+const xml=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+/* ================= Export: professional XLSX ================= */
+function exportXlsx(){
+ if(!R){alert('Fix validation errors first');return}
+ const P=state.project;
+ // styles: 0 default |1 title |2 header |3 kv-key |4 pass |5 fail |6 num |7 bold |8 override
+ const styles=`<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+ <fonts count="5"><font><sz val="10"/><name val="Arial"/></font>
+  <font><b/><sz val="13"/><color rgb="FFFFFFFF"/><name val="Arial"/></font>
+  <font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font>
+  <font><b/><sz val="10"/><name val="Arial"/></font>
+  <font><b/><sz val="10"/><color rgb="FF006100"/><name val="Arial"/></font></fonts>
+ <fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>
+  <fill><patternFill patternType="solid"><fgColor rgb="FF1F4E78"/></patternFill></fill>
+  <fill><patternFill patternType="solid"><fgColor rgb="FFDDEBF7"/></patternFill></fill>
+  <fill><patternFill patternType="solid"><fgColor rgb="FFC6EFCE"/></patternFill></fill>
+  <fill><patternFill patternType="solid"><fgColor rgb="FFFFC7CE"/></patternFill></fill>
+  <fill><patternFill patternType="solid"><fgColor rgb="FFFFF2CC"/></patternFill></fill></fills>
+ <borders count="2"><border/><border><left style="thin"><color rgb="FFBFBFBF"/></left><right style="thin"><color rgb="FFBFBFBF"/></right><top style="thin"><color rgb="FFBFBFBF"/></top><bottom style="thin"><color rgb="FFBFBFBF"/></bottom></border></borders>
+ <cellStyleXfs count="1"><xf/></cellStyleXfs>
+ <cellXfs count="9">
+  <xf borderId="1" applyBorder="1"/>
+  <xf fontId="1" fillId="2" applyFont="1" applyFill="1"/>
+  <xf fontId="2" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1"/>
+  <xf fontId="3" fillId="3" borderId="1" applyFont="1" applyFill="1" applyBorder="1"/>
+  <xf fontId="3" fillId="4" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center"/></xf>
+  <xf fontId="3" fillId="5" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center"/></xf>
+  <xf borderId="1" applyBorder="1" applyNumberFormat="1" numFmtId="4"/>
+  <xf fontId="3" borderId="1" applyFont="1" applyBorder="1"/>
+  <xf fillId="6" borderId="1" applyFill="1" applyBorder="1" applyNumberFormat="1" numFmtId="4"/></cellXfs></styleSheet>`;
+ const col=i=>{let s='';i++;while(i>0){s=String.fromCharCode(65+(i-1)%26)+s;i=Math.floor((i-1)/26)}return s};
+ function sheetXML(rows,widths,title){ // rows: [[{v,s,n?},...],...]
+  let r='';rows.forEach((row,ri)=>{r+=`<row r="${ri+1}">`;row.forEach((c,ci)=>{if(c==null)return;
+   const ref=col(ci)+(ri+1);
+   if(c.n!==undefined&&c.n!==null&&!isNaN(c.n))r+=`<c r="${ref}" s="${c.s||0}"><v>${c.n}</v></c>`;
+   else r+=`<c r="${ref}" t="inlineStr" s="${c.s||0}"><is><t xml:space="preserve">${xml(c.v)}</t></is></c>`;});r+='</row>'});
+  const cols=widths?`<cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols>`:'';
+  return `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${cols}<sheetData>${r}</sheetData>
+  <headerFooter><oddHeader>&amp;L${xml(P.companyName||'Adel-Shoring Calc')}&amp;C${xml(title)}&amp;R${xml(P.docNo||'')} Rev ${xml(P.revision||'')}</oddHeader>
+  <oddFooter>&amp;L${xml(P.projectName||'')}&amp;CPage &amp;P of &amp;N&amp;R${xml(P.date||'')}</oddFooter></headerFooter></worksheet>`;
+ }
+ const T=(v,s)=>({v,s}),Nn=(n,s)=>({n,s:s??6});
+ // Sheet 1: Project & Inputs
+ const s1=[[T('ADEL-SHORING CALC — DESIGN CALCULATION',1)],[],
+  [T('PROJECT INFORMATION',7)],
+  ...PROJECT_FIELDS.map(([k,l])=>[T(l,3),T(P[k]||'—',0)]),
+  [],[T('DESIGN INPUTS',7)],[T('Parameter',2),T('Value',2),T('Unit',2)],
+  ...INPUT_DEFS.map(d=>[T(d[1],d[6]==='P'?3:0),Nn(state.inputs[d[0]]),T(d[2],0)])];
+ // Sheet 2: Proposal (all nodes)
+ const s2=[[T('AUTOMATIC PROPOSAL & COMPUTED VALUES',1)],[],
+  [T('Quantity',2),T('Formula',2),T('Value',2),T('Unit',2),T('Override?',2)],
+  ...R.nodes.map(n=>[T(n.label,0),T(n.formula,0),{n:isFinite(n.value)?n.value:'',s:n.overridden?8:6},T(n.unit,0),T(n.overridden?'MANUAL':'',0)])];
+ // Sheet 3: Checks
+ const s3=[[T('VERIFICATION CHECKS',1)],[],
+  [T('Sheet',2),T('Description',2),T('Formula',2),T('Calculated',2),T('Allowable',2),T('Ratio',2),T('Status',2),T('Remarks',2)],
+  ...R.checks.map(c=>[T(c.sheet,0),T(c.desc,0),T(c.formula,0),Nn(c.value),Nn(c.allow),Nn(c.ratio),T(c.status,c.status==='PASS'?4:5),T(c.remark,0)])];
+ // Sheet 4: Summary
+ const cfg=R.meta.config;
+ const s4=[[T('SUMMARY — ADOPTED CONFIGURATION',1)],[],
+  [T('Slab grid gx × gy',3),T(`${cfg.gx} × ${cfg.gy} m`,0)],
+  [T('Secondary (slab)',3),T(`${R.meta.secText} @ ${cfg.s*1000} mm`,0)],
+  [T('Beam grid bx × by',3),T(`${cfg.bx} × ${cfg.by} m`,0)],
+  [T('Purlins',3),T(`${R.meta.pText} @ ${cfg.p*1000} mm`,0)],
+  [T('Sole board',3),T(`${cfg.sole} × ${cfg.sole} mm`,0)],
+  [T('Standard load P',3),Nn(cfg.P)],[T('Overturning FoS',3),Nn(cfg.FoS)],
+  [T('GOVERNING UTILISATION',3),Nn(R.meta.overall)],
+  [T('RESULT',3),T(R.meta.allSafe?'ALL SAFE':'REVIEW',R.meta.allSafe?4:5)]];
+ const sheets=[['Project & Inputs',s1,[34,16,10]],['Proposal',s2,[36,40,13,9,10]],['Checks',s3,[8,40,34,13,13,8,9,26]],['Summary',s4,[28,34]]];
+ const files=[
+  {name:'[Content_Types].xml',data:enc(`<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`)},
+  {name:'_rels/.rels',data:enc(`<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`)},
+  {name:'xl/workbook.xml',data:enc(`<?xml version="1.0"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${xml(s[0])}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`)},
+  {name:'xl/_rels/workbook.xml.rels',data:enc(`<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rIdS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`)},
+  {name:'xl/styles.xml',data:enc(`<?xml version="1.0"?>`+styles)},
+  ...sheets.map((s,i)=>({name:`xl/worksheets/sheet${i+1}.xml`,data:enc(`<?xml version="1.0"?>`+sheetXML(s[1],s[2],s[0]))})),
+ ];
+ download(buildZip(files),`AdelShoringCalc_${(P.projectNo||'calc')}.xlsx`);
+}
+
+/* ================= Export: professional DOCX ================= */
+function exportDocx(){
+ if(!R){alert('Fix validation errors first');return}
+ const P=state.project,cfg=R.meta.config;
+ const run=(t,o={})=>`<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="${o.sz||20}"/>${o.b?'<w:b/>':''}${o.col?`<w:color w:val="${o.col}"/>`:''}${o.i?'<w:i/>':''}</w:rPr><w:t xml:space="preserve">${xml(t)}</w:t></w:r>`;
+ const par=(t,o={})=>`<w:p><w:pPr>${o.shd?`<w:shd w:val="clear" w:fill="${o.shd}"/>`:''}<w:spacing w:after="${o.after??80}"/></w:pPr>${run(t,o)}</w:p>`;
+ const cell=(t,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${o.w||2000}" w:type="dxa"/>${o.shd?`<w:shd w:val="clear" w:fill="${o.shd}"/>`:''}<w:tcBorders><w:top w:val="single" w:color="BFBFBF" w:sz="4"/><w:bottom w:val="single" w:color="BFBFBF" w:sz="4"/><w:left w:val="single" w:color="BFBFBF" w:sz="4"/><w:right w:val="single" w:color="BFBFBF" w:sz="4"/></w:tcBorders></w:tcPr><w:p><w:pPr><w:spacing w:after="0"/></w:pPr>${run(t,{sz:o.sz||17,b:o.b,col:o.col})}</w:p></w:tc>`;
+ const tbl=rows=>`<w:tbl><w:tblPr><w:tblW w:w="9800" w:type="dxa"/></w:tblPr>${rows.map(r=>`<w:tr>${r}</w:tr>`).join('')}</w:tbl><w:p><w:pPr><w:spacing w:after="60"/></w:pPr></w:p>`;
+ const hdrRow=(labels,ws)=>labels.map((l,i)=>cell(l,{w:ws[i],b:1,col:'FFFFFF',shd:'1F4E78'})).join('');
+ let logoRel='',logoXML='',media=[];
+ if(state.logo&&state.logo.startsWith('data:image')){
+  const b64=state.logo.split(',')[1];const bin=atob(b64);const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  const ext=state.logo.includes('png')?'png':'jpeg';
+  media.push({name:`word/media/logo.${ext}`,data:u8,ext});
+  logoRel=`<Relationship Id="rIdL" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/logo.${ext}"/>`;
+  logoXML=`<w:p><w:r><w:drawing><wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent cx="1400000" cy="700000"/><wp:docPr id="1" name="logo"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="1" name="logo"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="rIdL"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="1400000" cy="700000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+ }
+ const kvRows=PROJECT_FIELDS.filter(f=>f[0]!=='notes').map(([k,l])=>cell(l,{w:2600,b:1,shd:'DDEBF7'})+cell(P[k]||'—',{w:7200})).map(r=>r);
+ const checkTbl=sh=>{const rows=R.checks.filter(x=>x.sheet===sh);
+  return tbl([hdrRow(['Check','Formula','Calculated','Allowable','Ratio','Status'],[2900,2500,1500,1300,700,900]),
+   ...rows.map(x=>cell(x.desc,{w:2900})+cell(x.formula,{w:2500,sz:15})+cell(num(x.value)+' '+x.unit,{w:1500})+cell(num(x.allow),{w:1300})+cell(x.ratio.toFixed(2),{w:700})+cell(x.status,{w:900,b:1,col:x.status==='PASS'?'006100':'9C0006',shd:x.status==='PASS'?'E2EFDA':'FCE4E4'}))]);}
+ const body=logoXML
+  +par('DESIGN CALCULATION NOTE',{sz:34,b:1,col:'FFFFFF',shd:'1F4E78'})
+  +par(`Cuplock Falsework — Slab & Beam Vertical Support  |  ${P.companyName||'Adel-Shoring Calc'}`,{sz:23,b:1,col:'FFFFFF',shd:'2E75B6'})
+  +tbl(kvRows)
+  +(P.notes?par('Notes: '+P.notes,{i:1,sz:18}):'')
+  +par('1. Design Inputs',{sz:24,b:1,col:'1F4E78',after:60})
+  +tbl([hdrRow(['Parameter','Value','Unit'],[5200,2600,2000]),...INPUT_DEFS.filter(d=>d[6]==='P').map(d=>cell(d[1],{w:5200,b:1,shd:'DDEBF7'})+cell(num(state.inputs[d[0]]),{w:2600})+cell(d[2],{w:2000}))])
+  +par('2. Adopted Configuration',{sz:24,b:1,col:'1F4E78',after:60})
+  +tbl([cell('Slab grid gx × gy',{w:2600,b:1,shd:'DDEBF7'})+cell(`${cfg.gx} × ${cfg.gy} m — secondary: ${R.meta.secText} @ ${cfg.s*1000} mm`,{w:7200}),
+        cell('Beam grid bx × by',{w:2600,b:1,shd:'DDEBF7'})+cell(`${cfg.bx} × ${cfg.by} m — purlins: ${R.meta.pText} @ ${cfg.p*1000} mm`,{w:7200}),
+        cell('Sole board / SWL_eff',{w:2600,b:1,shd:'DDEBF7'})+cell(`${cfg.sole} × ${cfg.sole} mm  |  SWL_eff = ${num(cfg.SWL,2)} kN`,{w:7200}),
+        cell('Standard load / FoS',{w:2600,b:1,shd:'DDEBF7'})+cell(`P = ${num(cfg.P,2)} kN  |  Overturning FoS = ${num(cfg.FoS,2)}`,{w:7200})])
+  +par('3. Slab Formwork Verification',{sz:24,b:1,col:'1F4E78',after:60})+checkTbl('Slab')
+  +par('4. Beam Formwork Verification',{sz:24,b:1,col:'1F4E78',after:60})+checkTbl('Beam')
+  +par('5. Wind, Bracing, Stability & Base Bearing',{sz:24,b:1,col:'1F4E78',after:60})+checkTbl('Wind')
+  +par('6. U-Head & Adjustable Base Jack',{sz:24,b:1,col:'1F4E78',after:60})+checkTbl('Jacks')
+  +par(`ENGINEERING CONCLUSION — ${R.meta.allSafe?'ACCEPTED: ALL CHECKS SAFE':'REVIEW REQUIRED'}  (governing utilisation ${R.meta.overall.toFixed(2)})`,{sz:22,b:1,col:R.meta.allSafe?'006100':'9C0006',shd:R.meta.allSafe?'E2EFDA':'FCE4E4'})
+  +par('Signatures',{sz:24,b:1,col:'1F4E78',after:60})
+  +tbl([hdrRow(['Prepared (Engineer)','Checked By','Approved (TWC)'],[3266,3266,3266]),
+        cell((P.engineer||'')+'   Date: '+(P.date||''),{w:3266})+cell(P.checkedBy||'',{w:3266})+cell('',{w:3266})])
+  +par(`Document ${P.docNo||'—'} Rev ${P.revision||'—'} — generated by Adel-Shoring Calc; calculations mirror the reference Excel workbook 1:1.`,{sz:15,i:1,col:'808080'});
+ const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000"/></w:sectPr></w:body></w:document>`;
+ const files=[
+  {name:'[Content_Types].xml',data:enc(`<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`)},
+  {name:'_rels/.rels',data:enc(`<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`)},
+  {name:'word/_rels/document.xml.rels',data:enc(`<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${logoRel}</Relationships>`)},
+  {name:'word/document.xml',data:enc(doc)},
+  ...media.map(m=>({name:m.name,data:m.data})),
+ ];
+ download(buildZip(files),`AdelShoringCalc_${(P.projectNo||'calc')}.docx`);
+}
+
+/* ---------- PWA ---------- */
+/* single-file build: service worker omitted; app runs fully offline as one HTML file */
+recalc();
+
+</script>
+</body>
+</html>

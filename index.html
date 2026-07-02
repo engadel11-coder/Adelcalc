@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adel-Shoring Calc — Cuplock Falsework Designer</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F4E78">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--navy:#1F4E78;--blue:#2E75B6;--light:#DDEBF7;--amber:#FFF2CC;--green:#C6EFCE;--greenT:#006100;--red:#FFC7CE;--redT:#9C0006;--grey:#6b7280}
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#f3f6fa;color:#111;font-size:14px}
+header{background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header img.logo{height:34px;background:#fff;border-radius:4px;padding:2px}
+header h1{font-size:17px;margin:0;flex:1;min-width:180px}h1 small{font-weight:400;opacity:.8;font-size:12px;display:block}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:7px 11px;cursor:pointer;font-size:12.5px;font-weight:600}
+.btn:hover{filter:brightness(1.1)}.btn.warn{background:#b45309}.btn.ghost{background:rgba(255,255,255,.15)}
+nav{display:flex;background:#fff;border-bottom:2px solid var(--navy);overflow-x:auto}
+nav button{border:0;background:none;padding:11px 15px;cursor:pointer;font-weight:600;color:var(--grey);white-space:nowrap;font-size:13px}
+nav button.active{color:var(--navy);border-bottom:3px solid var(--blue)}
+main{padding:14px;max-width:1250px;margin:0 auto}
+.card{background:#fff;border-radius:10px;padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card h2{margin:0 0 10px;color:var(--navy);font-size:15px;border-bottom:2px solid var(--light);padding-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.f label{display:block;font-size:11.5px;color:var(--grey);font-weight:600;margin-bottom:3px}
+.f input,.f select,.f textarea{width:100%;padding:7px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;background:#fff}
+.f input:focus{outline:2px solid var(--blue)}
+.f .u{font-size:10.5px;color:var(--grey)}
+.f input.err{border-color:#dc2626;background:#fef2f2}
+.f input.ovr{background:var(--amber);border-color:#d97706}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{background:var(--navy);color:#fff;padding:7px 8px;text-align:left;position:sticky;top:0}
+td{border:1px solid #e2e8f0;padding:6px 8px;vertical-align:middle}
+tr:nth-child(even) td{background:#f8fafc}
+.pass{background:var(--green)!important;color:var(--greenT);font-weight:700;text-align:center}
+.fail{background:var(--red)!important;color:var(--redT);font-weight:700;text-align:center}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.ratioC{text-align:center;font-weight:600}
+.msg{padding:9px 12px;border-radius:8px;margin-bottom:8px;font-size:13px}
+.msg.error{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+.msg.warn{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.msg.ok{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:700}
+.ovTag{background:var(--amber);color:#92400e;border:1px solid #d97706}
+.summary-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.sc{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:10px;padding:12px}
+.sc .v{font-size:20px;font-weight:800}.sc .l{font-size:11px;opacity:.85}
+.ovRow input{width:90px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:5px;font-size:12px}
+.rst{background:none;border:1px solid #cbd5e1;border-radius:5px;cursor:pointer;font-size:11px;padding:3px 7px;color:var(--grey)}
+.rst:hover{background:#fee2e2;color:#991b1b}
+.small{font-size:11.5px;color:var(--grey)}
+#noteArea{background:#fff}
+/* ---------- print: only the calculation note ---------- */
+@media print{
+ body{background:#fff}header,nav,#appUI,.noprint{display:none!important}
+ #noteArea{display:block!important;padding:0}
+ main{padding:0;max-width:none}
+ .np{page-break-inside:avoid}
+ @page{size:A4;margin:16mm 14mm}
+}
+.note{font-family:Arial;color:#111;font-size:12.5px;line-height:1.45}
+.note .band{background:var(--navy);color:#fff;font-weight:800;font-size:19px;padding:8px 12px}
+.note .band2{background:var(--blue);color:#fff;font-weight:700;font-size:13.5px;padding:5px 12px;margin-bottom:10px}
+.note h3{color:var(--navy);font-size:14.5px;margin:16px 0 6px;border-bottom:1px solid var(--light)}
+.note table{font-size:11.5px;margin:6px 0}
+.note th{background:var(--navy);color:#fff;padding:5px 7px}
+.note td{padding:4px 7px}
+.note .kv td:first-child{background:var(--light);font-weight:700;width:180px}
+.note .sig td{height:44px;vertical-align:bottom}
+.note .concl{background:var(--green);color:var(--greenT);font-weight:800;padding:8px 12px;border-radius:6px;margin-top:10px}
+.note .conclF{background:var(--red);color:var(--redT)}
+.note .logoP{max-height:60px;float:right}
+</style>
+</head>
+<body>
+<header class="noprint">
+  <img class="logo" id="hdrLogo" src="icon-192.png" alt="">
+  <h1>Adel-Shoring Calc<small>Cuplock Falsework AutoGrid Designer — Single Source: Excel workbook</small></h1>
+  <button class="btn ghost" onclick="saveProjectDlg()">💾 Save</button>
+  <button class="btn ghost" onclick="toggleProjects()">📂 Projects</button>
+  <button class="btn warn" onclick="resetAllOverrides()">Reset All Overrides</button>
+  <button class="btn" onclick="printNote()">🖨 Print</button>
+  <button class="btn" onclick="exportXlsx()">⬇ Excel</button>
+  <button class="btn" onclick="exportDocx()">⬇ Word</button>
+  <button class="btn" onclick="exportPdf()">⬇ PDF</button>
+</header>
+<nav class="noprint" id="tabs"></nav>
+<main>
+  <div id="projectsPanel" class="card noprint" style="display:none"></div>
+  <div id="appUI"></div>
+  <div id="noteArea" style="display:none"></div>
+</main>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
